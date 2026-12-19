@@ -6,7 +6,7 @@
   <title>GalleryForge — Professional Offline Client Galleries for Windows | Smart Vision</title>
   <meta name="description" content="Create polished, completely offline client galleries in minutes on Windows 10/11. Protect previews with watermarks, compare up to four images, and streamline client selection." />
 
-  <!-- Open Graph for email/social previews -->
+  <!-- Open Graph -->
   <meta property="og:title" content="GalleryForge — Offline Client Galleries for Photographers">
   <meta property="og:description" content="Create polished offline galleries with advanced watermarks, RAW/HEIC support, and fast client selection. Windows 10/11. 14-day free trial.">
   <meta property="og:image" content="https://mahriar2027.github.io/galleryforge-landing/assets/screenshots/main-app.png">
@@ -59,6 +59,38 @@
     }
     .hero-glow {
       background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(9, 9, 11, 0) 70%);
+    }
+    .plan-card {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .plan-card:hover {
+      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-2px);
+    }
+    .plan-card.selected {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.12);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.25);
+    }
+    .network-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .crypto-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .crypto-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .crypto-table tr:last-child td {
+      border-bottom: none;
     }
   </style>
 </head>
@@ -114,12 +146,12 @@
           Download Free Trial <span>→</span>
         </a>
         <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold px-7 py-3.5 rounded-xl transition shadow-lg shadow-accent-600/25">
-          Buy Full License — $49.99
+          View Pricing
         </a>
       </div>
 
       <p class="mt-5 text-xs sm:text-sm text-zinc-400">
-        Windows 10/11 · 14-day free trial · No subscription · One-time purchase · Two-device license
+        Windows 10/11 · 14-day free trial · No subscription · One-time purchase · Choose 1, 2, or 4 devices
       </p>
 
       <!-- Format Badges -->
@@ -304,7 +336,7 @@
           <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Windows desktop compatibility</span>
           <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Built for Windows 10 and 11.</h2>
           <p class="mt-3 text-zinc-400">
-            GalleryForge is a native Windows desktop application, thoroughly tested on Windows 10 and Windows 11. One license covers installation on up to two devices.
+            GalleryForge is a native Windows desktop application, thoroughly tested on Windows 10 and Windows 11. Choose a 1, 2, or 4 device license to fit your studio.
           </p>
         </div>
 
@@ -318,8 +350,8 @@
             <div class="text-sm text-zinc-400 mt-1">Desktop workflow</div>
           </div>
           <div class="glass-card p-5 rounded-xl">
-            <div class="font-bold text-white text-lg">Two Devices</div>
-            <div class="text-sm text-zinc-400 mt-1">One license · two installs</div>
+            <div class="font-bold text-white text-lg">Flexible Devices</div>
+            <div class="text-sm text-zinc-400 mt-1">1, 2, or 4 installs</div>
           </div>
         </div>
         <p class="mt-4 text-xs text-zinc-500">
@@ -370,42 +402,104 @@
         <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Straightforward pricing</span>
         <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Own your workflow. Not another subscription.</h2>
         <p class="mt-4 text-zinc-400 text-lg">
-          Pay once and use GalleryForge on up to two Windows devices. No monthly or annual subscription. All future updates are included.
+          Pay once and use GalleryForge on the number of devices you need. No monthly or annual subscription. All future updates are included.
         </p>
         <p class="mt-3 text-sm text-accent-300">
           ✦ <strong>Try before you buy:</strong> Download the 14-day free trial — the same installer also lets you choose the Full Version during setup.
         </p>
       </div>
 
-      <!-- License Overview Card -->
+      <!-- Plan Selector -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6" id="plan-selector">
+
+        <!-- Plan 1: 1 Device -->
+        <div class="glass-card rounded-2xl p-6 plan-card selected" data-plan="1" data-price="24.99" onclick="selectPlan(this)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent-400">Starter</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-zinc-400">1 Device</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-white">$24.99</span>
+            <span class="text-xs text-zinc-400">USD</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-500">One-time · Lifetime</p>
+          <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+            <li>✓ Full GalleryForge on Windows 10/11</li>
+            <li>✓ RAW & HEIC support</li>
+            <li>✓ Free updates</li>
+            <li>✓ 1 PC activation</li>
+          </ul>
+        </div>
+
+        <!-- Plan 2: 2 Devices (Most Popular) -->
+        <div class="glass-card rounded-2xl p-6 plan-card relative overflow-hidden" data-plan="2" data-price="44.99" onclick="selectPlan(this)">
+          <div class="absolute top-0 right-0 bg-accent-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+            Most Popular
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent-400">Studio</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-zinc-400">2 Devices</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-white">$44.99</span>
+            <span class="text-xs text-zinc-400">USD</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-500">One-time · Lifetime</p>
+          <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+            <li>✓ Everything in Starter</li>
+            <li>✓ 2 PC activations</li>
+            <li>✓ Perfect for desktop + laptop</li>
+            <li>✓ Best balance of value</li>
+          </ul>
+        </div>
+
+        <!-- Plan 3: 4 Devices -->
+        <div class="glass-card rounded-2xl p-6 plan-card" data-plan="4" data-price="84.99" onclick="selectPlan(this)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent-400">Agency</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-zinc-400">4 Devices</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-white">$84.99</span>
+            <span class="text-xs text-zinc-400">USD</span>
+          </div>
+          <p class="mt-1 text-xs text-zinc-500">One-time · Lifetime</p>
+          <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+            <li>✓ Everything in Studio</li>
+            <li>✓ 4 PC activations</li>
+            <li>✓ Perfect for agencies and teams</li>
+            <li>✓ Best per-device price</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Checkout Card -->
       <div id="checkout" class="mt-12 glass-card rounded-3xl p-6 sm:p-10 border border-accent-500/30 shadow-2xl">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-white/10 gap-6">
           <div>
             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-500/20 text-accent-300 border border-accent-500/30">
-              Standard Lifetime License
+              Your Selected Plan
             </span>
-            <h3 class="mt-3 text-2xl font-bold text-white">A single purchase. No recurring fees.</h3>
-            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-zinc-300">
-              <div>✓ Full GalleryForge functionality on Windows 10/11</div>
-              <div>✓ Use on up to two devices</div>
-              <div>✓ RAW & HEIC support included</div>
-              <div>✓ Free ongoing software updates</div>
-            </div>
+            <h3 class="mt-3 text-2xl font-bold text-white" id="selected-plan-title">Starter — 1 Device</h3>
+            <p class="mt-2 text-sm text-zinc-400" id="selected-plan-desc">
+              Full GalleryForge functionality on 1 Windows device. One-time payment, lifetime access, free updates.
+            </p>
           </div>
           <div class="lg:text-right shrink-0">
-            <div class="text-sm text-zinc-400">Regular Price</div>
-            <div class="text-3xl font-extrabold text-white">$49.99 <span class="text-sm font-normal text-zinc-400">USD · one-time</span></div>
-            <div class="text-xs text-emerald-400 mt-1 font-medium">Save 15% ($42.49) when paying directly with Crypto</div>
+            <div class="text-sm text-zinc-400">Selected Plan Price</div>
+            <div class="text-3xl font-extrabold text-white" id="selected-plan-price">$24.99 <span class="text-sm font-normal text-zinc-400">USD · one-time</span></div>
+            <div class="text-xs text-emerald-400 mt-1 font-medium" id="crypto-discount-note">Save 10% ($22.49) when paying directly with Crypto</div>
           </div>
         </div>
 
         <!-- Two Payment Options -->
         <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-          <!-- Option 1: Direct Crypto (15% Discount) -->
+          <!-- Option 1: Direct Crypto (10% Discount) -->
           <div class="rounded-2xl bg-dark-950/90 border border-emerald-500/40 p-6 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute top-0 right-0 bg-emerald-500 text-dark-950 text-[11px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider">
-              Save 15% · Best Value
+              Save 10% · Best Value
             </div>
 
             <div>
@@ -413,25 +507,91 @@
                 <span>Option 1: Pay Directly with Crypto</span>
               </h4>
               <div class="mt-2 flex items-baseline gap-3">
-                <span class="text-3xl font-extrabold text-emerald-400">$42.49</span>
-                <span class="text-sm text-zinc-500 line-through">$49.99 USD</span>
-                <span class="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">15% OFF</span>
+                <span class="text-3xl font-extrabold text-emerald-400" id="crypto-price">$22.49</span>
+                <span class="text-sm text-zinc-500 line-through" id="crypto-price-original">$24.99 USD</span>
+                <span class="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">10% OFF</span>
               </div>
               <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-                Already have a crypto wallet or exchange account? Send <strong class="text-white">42.49 USDT</strong> via the <strong class="text-white">TRON (TRC20)</strong> network to enjoy an instant 15% discount with zero card processing fees.
+                Already have a crypto wallet or exchange account? Send the discounted amount in <strong class="text-white">USDT</strong> on any of the supported networks below to enjoy an instant 10% discount with zero card processing fees.
               </p>
 
-              <!-- Wallet Address Box -->
+              <!-- Networks List -->
               <div class="mt-5">
-                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Official Store USDT (TRC20) Address:</label>
-                <div class="flex items-center gap-2 bg-dark-900 border border-white/15 rounded-xl p-2.5">
-                  <code id="wallet-address-1" class="text-xs sm:text-sm font-mono text-emerald-300 truncate flex-1 select-all">TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15</code>
-                  <button type="button" onclick="copyAddress('TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    Copy
-                  </button>
+                <label class="block text-xs font-medium text-zinc-400 mb-2">Official Store USDT Addresses (choose one network):</label>
+
+                <div class="space-y-2">
+
+                  <!-- TRON (TRC20) -->
+                  <div class="bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="network-badge bg-red-500/15 text-red-300 border border-red-500/30">TRON · TRC20</span>
+                      <span class="text-[10px] text-zinc-500">Lowest fee · Fastest</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] sm:text-xs font-mono text-emerald-300 truncate flex-1 select-all">TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15</code>
+                      <button type="button" onclick="copyAddress('TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition">Copy</button>
+                    </div>
+                  </div>
+
+                  <!-- Ethereum -->
+                  <div class="bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="network-badge bg-blue-500/15 text-blue-300 border border-blue-500/30">Ethereum · ERC20</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] sm:text-xs font-mono text-emerald-300 truncate flex-1 select-all">0x46e9fcB293F633fe560b559d85740cBCC26687ea</code>
+                      <button type="button" onclick="copyAddress('0x46e9fcB293F633fe560b559d85740cBCC26687ea', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition">Copy</button>
+                    </div>
+                  </div>
+
+                  <!-- BNB Chain -->
+                  <div class="bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="network-badge bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">BNB Smart Chain · BEP20</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] sm:text-xs font-mono text-emerald-300 truncate flex-1 select-all">0x46e9fcB293F633fe560b559d85740cBCC26687ea</code>
+                      <button type="button" onclick="copyAddress('0x46e9fcB293F633fe560b559d85740cBCC26687ea', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition">Copy</button>
+                    </div>
+                  </div>
+
+                  <!-- Solana -->
+                  <div class="bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="network-badge bg-purple-500/15 text-purple-300 border border-purple-500/30">Solana · SPL</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] sm:text-xs font-mono text-emerald-300 truncate flex-1 select-all">CnCfgnQrn1a3jKvHqGXrwxSjjAcBmYE22thyKC52eXiU</code>
+                      <button type="button" onclick="copyAddress('CnCfgnQrn1a3jKvHqGXrwxSjjAcBmYE22thyKC52eXiU', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition">Copy</button>
+                    </div>
+                  </div>
+
+                  <!-- Polygon -->
+                  <div class="bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="network-badge bg-violet-500/15 text-violet-300 border border-violet-500/30">Polygon · PoS</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] sm:text-xs font-mono text-emerald-300 truncate flex-1 select-all">0x46e9fcB293F633fe560b559d85740cBCC26687ea</code>
+                      <button type="button" onclick="copyAddress('0x46e9fcB293F633fe560b559d85740cBCC26687ea', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition">Copy</button>
+                    </div>
+                  </div>
+
+                  <!-- TON -->
+                  <div class="bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="network-badge bg-sky-500/15 text-sky-300 border border-sky-500/30">TON · The Open Network</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] sm:text-xs font-mono text-emerald-300 truncate flex-1 select-all">UQAJRdyxohHu6hu1btjh8ir407q6sMWoIfbDVffttTYACFZ0</code>
+                      <button type="button" onclick="copyAddress('UQAJRdyxohHu6hu1btjh8ir407q6sMWoIfbDVffttTYACFZ0', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition">Copy</button>
+                    </div>
+                  </div>
+
                 </div>
-                <p class="mt-2 text-[11px] text-amber-400/90">
-                  ⚠ Please make sure to select the <strong>TRON (TRC20)</strong> network when sending USDT.
+
+                <p class="mt-3 text-[11px] text-amber-400/90">
+                  ⚠ Please make sure to select the correct <strong>network</strong> matching the address. Sending to the wrong network may result in loss of funds.
                 </p>
               </div>
             </div>
@@ -448,7 +608,7 @@
                 Option 2: Pay with Visa / Mastercard
               </h4>
               <div class="mt-2 flex items-baseline gap-3">
-                <span class="text-3xl font-extrabold text-white">$49.99</span>
+                <span class="text-3xl font-extrabold text-white" id="card-price">$24.99</span>
                 <span class="text-xs text-zinc-400">USD · via Guardarian Gateway</span>
               </div>
               <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
@@ -457,8 +617,8 @@
 
               <ol class="mt-4 space-y-2 text-xs text-zinc-300 list-decimal list-inside bg-dark-900/80 p-4 rounded-xl border border-white/10">
                 <li>Click <strong>Pay via Guardarian</strong> below to open the secure gateway.</li>
-                <li>Set amount to <strong>$49.99 USD</strong> (or slightly higher to cover network fee so at least <strong>49.99 USDT</strong> is delivered).</li>
-                <li>Select <strong>USDT</strong> on the <strong>TRON (TRC20)</strong> network.</li>
+                <li>Set amount to the price shown above (or slightly higher to cover network fee).</li>
+                <li>Select <strong>USDT</strong> on <strong>TRON (TRC20)</strong> network (or any supported network).</li>
                 <li>Paste our store wallet address as the destination wallet:</li>
               </ol>
 
@@ -490,13 +650,13 @@
               Once your payment is sent via Crypto or Guardarian, submit your details below. Your license key will be sent to your email.
             </p>
 
-            <!-- ✅ Web3Forms Endpoint -->
+            <!-- Web3Forms Endpoint -->
             <form id="license-confirmation-form" action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
-              
-              <!-- ✅ ACCESS KEY را اینجا قرار دهید -->
-              <input type="hidden" name="access_key" value="57aab32b-3a69-4b7e-8928-3d5ff4a2a1a9">
+
+              <input type="hidden" name="access_key" value="971573dd-3381-4839-870a-aa53b38531bb">
               <input type="hidden" name="subject" value="GalleryForge License Order Confirmation">
               <input type="hidden" name="from_name" value="GalleryForge Landing Page">
+              <input type="hidden" name="plan" id="form-plan" value="1 Device">
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -515,7 +675,7 @@
             </form>
 
             <div id="confirmation-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-sm text-emerald-300 text-center">
-              ✓ Thank you! Your payment details have been recorded. We are verifying the transaction on the TRON network and will send your GalleryForge license key to your email shortly.
+              ✓ Thank you! Your payment details have been recorded. We are verifying the transaction and will send your GalleryForge license key to your email shortly.
             </div>
           </div>
         </div>
@@ -577,7 +737,7 @@
         <div class="glass-card p-6 rounded-2xl">
           <h3 class="font-semibold text-white">How many devices are included?</h3>
           <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-            The license allows installation and use on up to two devices.
+            You can choose between 1, 2, or 4 devices at checkout. Each license is tied to the number of devices selected at the time of purchase.
           </p>
         </div>
 
@@ -605,7 +765,7 @@
           Download Free Trial <span>→</span>
         </a>
         <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold px-7 py-3.5 rounded-xl transition shadow-lg shadow-accent-600/25">
-          Buy Full License
+          View Pricing
         </a>
       </div>
     </div>
@@ -631,14 +791,48 @@
     // سال خودکار در فوتر
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // ==========================================
+    // انتخاب پلن و به‌روزرسانی قیمت‌ها
+    // ==========================================
+    const planData = {
+      '1': { name: 'Starter — 1 Device', desc: 'Full GalleryForge functionality on 1 Windows device. One-time payment, lifetime access, free updates.' },
+      '2': { name: 'Studio — 2 Devices', desc: 'Full GalleryForge functionality on 2 Windows devices. Perfect for desktop + laptop. One-time payment, lifetime access, free updates.' },
+      '4': { name: 'Agency — 4 Devices', desc: 'Full GalleryForge functionality on 4 Windows devices. Perfect for agencies and teams. One-time payment, lifetime access, free updates.' }
+    };
+
+    function selectPlan(el) {
+      // حذف انتخاب قبلی
+      document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+
+      const plan = el.dataset.plan;
+      const price = parseFloat(el.dataset.price);
+      const cryptoPrice = (price * 0.90).toFixed(2);
+
+      // به‌روزرسانی عنوان و توضیحات
+      document.getElementById('selected-plan-title').textContent = planData[plan].name;
+      document.getElementById('selected-plan-desc').textContent = planData[plan].desc;
+      document.getElementById('selected-plan-price').innerHTML = `$${price.toFixed(2)} <span class="text-sm font-normal text-zinc-400">USD · one-time</span>`;
+      document.getElementById('crypto-discount-note').textContent = `Save 10% ($${cryptoPrice}) when paying directly with Crypto`;
+
+      // به‌روزرسانی قیمت‌های کریپتو و کارت
+      document.getElementById('crypto-price').textContent = `$${cryptoPrice}`;
+      document.getElementById('crypto-price-original').textContent = `$${price.toFixed(2)} USD`;
+      document.getElementById('card-price').textContent = `$${price.toFixed(2)}`;
+
+      // به‌روزرسانی فیلد مخفی فرم
+      document.getElementById('form-plan').value = `${plan} Device${plan > 1 ? 's' : ''}`;
+    }
+
+    // ==========================================
+    // کپی آدرس کیف پول
+    // ==========================================
     function copyAddress(text, btnElement) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           const originalText = btnElement.innerText;
           btnElement.innerText = 'Copied!';
-          setTimeout(() => {
-            btnElement.innerText = originalText;
-          }, 2000);
+          setTimeout(() => { btnElement.innerText = originalText; }, 2000);
         }).catch(() => {
           fallbackCopy(text, btnElement);
         });
@@ -663,14 +857,14 @@
       document.body.removeChild(textarea);
     }
 
-    // نمایش پیام موفقیت بعد از ارسال موفق فرم به Web3Forms
+    // ==========================================
+    // ارسال فرم به Web3Forms
+    // ==========================================
     const form = document.getElementById('license-confirmation-form');
     if (form) {
       form.addEventListener('submit', function(e) {
-        // Web3Forms به صورت پیش‌فرض صفحه را ریدایرکت می‌کند.
-        // ما با preventDefault جلوی آن را می‌گیریم و با fetch ارسال می‌کنیم.
         e.preventDefault();
-        
+
         const formData = new FormData(form);
         const object = Object.fromEntries(formData);
         const json = JSON.stringify(object);
@@ -686,7 +880,6 @@
         .then(async (response) => {
           let json = await response.json();
           if (response.status === 200) {
-            // نمایش پیام موفقیت
             document.getElementById('confirmation-success').classList.remove('hidden');
             form.reset();
             form.scrollIntoView({ behavior: 'smooth', block: 'center' });
