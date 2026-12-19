@@ -1,459 +1,706 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GalleryForge by Smart Vision — offline client galleries for professional photographers on Windows. RAW/HEIC support, advanced watermarking, image comparison, and fast selection workflow.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GalleryForge — Professional Offline Client Galleries for Windows | Smart Vision</title>
+  <meta name="description" content="Create polished, completely offline client galleries in minutes on Windows 10/11. Protect previews with watermarks, compare up to four images, and streamline client selection." />
+
+  <!-- Open Graph for email/social previews -->
+  <meta property="og:title" content="GalleryForge — Offline Client Galleries for Photographers">
+  <meta property="og:description" content="Create polished offline galleries with advanced watermarks, RAW/HEIC support, and fast client selection. Windows 10/11. 14-day free trial.">
+  <meta property="og:image" content="https://mahriar2027.github.io/galleryforge-landing/assets/screenshots/main-app.png">
+  <meta property="og:url" content="https://mahriar2027.github.io/galleryforge-landing/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dark: {
+              950: '#09090b',
+              900: '#111114',
+              800: '#18181d',
+              700: '#27272f',
+            },
+            accent: {
+              500: '#6366f1',
+              600: '#4f46e5',
+              400: '#818cf8',
+              300: '#a5b4fc',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #0b0c0e;
-      --panel: #131519;
-      --panel-2: #191c21;
-      --text: #f4f1eb;
-      --muted: #a7a39b;
-      --accent: #006abd;
-      --accent-light: #2b8fe6;
-      --accent-hover: #015ea8;
-      --accent-glow: rgba(0,106,189,.35);
-      --line: rgba(255,255,255,.10);
-      --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      background-color: #09090b;
+      color: #f4f4f5;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
-    .topbar {
-      border-bottom: 1px solid var(--line); background: rgba(11,12,14,.88);
-      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+    .glass-card {
+      background: rgba(24, 24, 29, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: .08em; }
-    .brand-mark {
-      width: 34px; height: 34px; border: 1px solid var(--accent); border-radius: 9px;
-      display: grid; place-items: center; color: var(--accent-light); font-size: 17px;
-      background: rgba(0,106,189,.08);
-    }
-    .brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: .24em; font-weight: 600; margin-top: -3px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; color: #c5c1b9; font-size: 13px; }
-    .nav-links a:hover { color: var(--accent-light); }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
-      padding: 13px 21px; border-radius: 6px; background: var(--accent); color: #ffffff;
-      font-size: 13px; font-weight: 800; letter-spacing: .02em; border: 1px solid var(--accent);
-      transition: .2s ease; cursor: pointer;
-    }
-    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border-color: rgba(255,255,255,.25); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent-light); background: transparent; }
-    .hero { padding: 94px 0 82px; overflow: hidden; position: relative; }
-    .hero:before {
-      content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
-      background: var(--accent-glow); filter: blur(90px); right: -190px; top: -180px; pointer-events: none;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 60px; align-items: center; position: relative; }
-    .eyebrow { color: var(--accent-light); text-transform: uppercase; letter-spacing: .22em; font-size: 10px; font-weight: 800; }
-    h1 { font-size: clamp(42px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0 22px; max-width: 650px; }
-    h1 span { color: var(--accent-light); }
-    .lead { color: #b9b6af; font-size: 17px; max-width: 560px; line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 24px; }
-    .micro { color: #888982; font-size: 11px; }
-    .visual {
-      width: 100%;
-      border: 1px solid rgba(0,106,189,.35); border-radius: 14px;
-      background: linear-gradient(145deg, #18202a, #0d1014 62%); padding: 18px; position: relative;
-      box-shadow: 0 28px 90px rgba(0,0,0,.55);
-      overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .window-bar { display: flex; gap: 6px; padding: 2px 2px 16px; }
-    .window-bar i { width: 7px; height: 7px; background: #65666a; border-radius: 50%; }
-    .app-screenshot {
-      display: block; width: 100%; height: auto; border-radius: 8px;
-      border: 1px solid #30343a; background: #0c0e11;
-    }
-    .screenshot-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px;
-    }
-    .screenshot-card {
-      border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
-      background: var(--panel); padding: 10px;
-      display: flex; flex-direction: column;
-    }
-    .screenshot-card img { width: 100%; height: auto; display: block; border-radius: 6px; object-fit: contain; }
-    .screenshot-caption { color: var(--muted); font-size: 11px; padding: 10px 4px 2px; margin-top: auto; }
-    .trust { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; }
-    .trust-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:#b1ada5; font-size:12px; }
-    .trust-row span:before { content:"✦"; color:var(--accent); margin-right:9px; }
-    section { padding: 88px 0; }
-    .section-head { max-width:690px; margin-bottom:42px; }
-    h2 { font-size: clamp(30px, 3.5vw, 43px); line-height:1.15; letter-spacing:-.035em; margin:12px 0 14px; }
-    .section-head p { color:var(--muted); margin:0; font-size:15px; }
-    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .feature {
-      background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:25px 24px; min-height:205px;
-      transition: border-color .2s, transform .2s;
-    }
-    .feature:hover { border-color: rgba(0,106,189,.5); transform: translateY(-2px); }
-    .feature .num { color: var(--accent); font-size:11px; letter-spacing:.16em; font-weight:800; }
-    .feature h3 { font-size:17px; margin:15px 0 8px; }
-    .feature p { color:var(--muted); font-size:13px; margin:0; line-height:1.75; }
-    .split { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
-    .checklist { list-style:none; padding:0; margin:24px 0 0; }
-    .checklist li { padding:10px 0; border-bottom:1px solid var(--line); color:#d3d0c9; font-size:14px; }
-    .checklist li:before { content:"✓"; color:var(--accent-light); font-weight:900; margin-right:12px; }
-    .compat { background:linear-gradient(180deg,#111316,#0b0c0e); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-    .compat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .compat-card { padding:24px; background:var(--panel); border:1px solid var(--line); border-radius:9px; text-align:center; }
-    .compat-card b { display:block; font-size:15px; margin-bottom:5px; }
-    .compat-card span { color:var(--muted); font-size:12px; }
-    .pricing-wrap { display:grid; grid-template-columns:1fr .8fr; gap:35px; align-items:center; }
-    .price-card { background:linear-gradient(145deg,#161c24,#0e1116); border:1px solid rgba(0,106,189,.55); border-radius:13px; padding:35px; box-shadow:0 20px 60px #0005; }
-    .price-label { color:var(--accent-light); font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
-    .price { font-size:55px; font-weight:800; letter-spacing:-.06em; margin:8px 0 0; }
-    .price small { font-size:14px; color:var(--muted); font-weight:500; letter-spacing:0; }
-    .price-note { color:var(--muted); font-size:13px; margin:0 0 20px; }
-    .price-card .checklist { margin:18px 0 26px; }
-    .price-card .checklist li { font-size:13px; }
-    .price-side h3 { font-size:25px; line-height:1.25; margin:0 0 14px; }
-    .price-side p { color:var(--muted); font-size:14px; }
-    .trial-note {
-      display:block; margin-top:14px; padding:10px 12px; border-radius:6px;
-      background: rgba(0,106,189,.12); border: 1px solid rgba(0,106,189,.35);
-      color: var(--accent-light); font-size:12px;
-    }
-    .trial-note a { color: #fff; text-decoration: underline; font-weight: 700; }
-    .faq { max-width:800px; }
-    details { border-bottom:1px solid var(--line); padding:18px 0; }
-    summary { cursor:pointer; font-weight:650; font-size:15px; }
-    details p { color:var(--muted); font-size:13px; margin:12px 0 0; }
-    .cta { text-align:center; background:radial-gradient(ellipse at center, rgba(0,106,189,.16), transparent 65%); padding:80px 0 95px; }
-    .cta p { color:var(--muted); max-width:600px; margin:0 auto 25px; }
-    .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    footer { border-top:1px solid var(--line); padding:28px 0; color:#888982; font-size:11px; }
-    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-    .footer-brand { color:#d9d4ca; font-weight:800; letter-spacing:.1em; }
-    .badge-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
-    .badge {
-      font-size:10px; padding:5px 10px; border-radius:999px;
-      border:1px solid rgba(0,106,189,.5); color:var(--accent-light);
-      background: rgba(0,106,189,.08); font-weight:700; letter-spacing:.06em;
-    }
-    @media (max-width:850px) {
-      .hero-grid,.split,.pricing-wrap { grid-template-columns:1fr; gap:35px; }
-      .hero { padding-top:65px; }
-      .visual { max-width:650px; width:100%; margin:auto; }
-      .features { grid-template-columns:repeat(2,1fr); }
-      .nav-links { display:none; }
-      .screenshot-grid { grid-template-columns:1fr; }
-    }
-    @media (max-width:560px) {
-      .wrap { width:min(100% - 30px,var(--max)); }
-      .nav { height:66px; }
-      .nav .btn { padding:10px 13px; font-size:11px; }
-      .hero { padding:55px 0; }
-      .hero-grid { gap:28px; }
-      .visual { padding:12px; }
-      section { padding:65px 0; }
-      .features,.compat-grid { grid-template-columns:1fr; }
-      .feature { min-height:0; }
-      .price-card { padding:25px; }
-      .price { font-size:48px; }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(9, 9, 11, 0) 70%);
     }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="Smart Vision home">
-        <span class="brand-mark">G</span>
-        <span>GALLERYFORGE<small>BY SMART VISION</small></span>
+<body class="antialiased selection:bg-accent-500 selection:text-white">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-dark-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-accent-500 to-purple-600 flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-accent-500/20">
+          G
+        </div>
+        <div>
+          <span class="font-bold tracking-wider text-white text-sm block leading-none">GALLERYFORGE</span>
+          <span class="text-[10px] tracking-widest text-zinc-400 uppercase">By Smart Vision</span>
+        </div>
       </a>
-      <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#gallery">Screenshots</a>
-        <a href="#workflow">How it works</a>
-        <a href="#formats">Formats</a>
-        <a href="#pricing">Pricing</a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#screenshots" class="hover:text-white transition">Screenshots</a>
+        <a href="#how-it-works" class="hover:text-white transition">How it works</a>
+        <a href="#formats" class="hover:text-white transition">Formats</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
       </nav>
-      <a class="btn" href="#pricing">Get GalleryForge <span>↗</span></a>
+
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="inline-flex items-center gap-1.5 bg-accent-600 hover:bg-accent-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-accent-600/20">
+          Get GalleryForge <span>↗</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
+  <!-- Hero Section -->
+  <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 hero-glow overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-accent-400 mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent-400 animate-pulse"></span>
+        Built for professional photographers on Windows
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+        Your photos. Your gallery. <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-400 to-purple-400">Your control.</span>
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        Create polished, completely offline client galleries in minutes on Windows 10/11. Protect your previews with advanced watermarks, compare up to four images side by side, and make client selection fast and effortless — with native RAW and HEIC support.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://drive.google.com/file/d/17Q1oTkkaRoA2qyX8Qp6v4T9xAPnNllfe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-dark-950 hover:bg-zinc-200 font-semibold px-7 py-3.5 rounded-xl transition shadow-xl">
+          Download Free Trial <span>→</span>
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold px-7 py-3.5 rounded-xl transition shadow-lg shadow-accent-600/25">
+          Buy Full License — $49.99
+        </a>
+      </div>
+
+      <p class="mt-5 text-xs sm:text-sm text-zinc-400">
+        Windows 10/11 · 14-day free trial · No subscription · One-time purchase · Two-device license
+      </p>
+
+      <!-- Format Badges -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-zinc-400">
+        <span class="px-2.5 py-1 rounded bg-dark-800 border border-white/10">Windows 10 / 11</span>
+        <span class="px-2.5 py-1 rounded bg-dark-800 border border-white/10">RAW · CR2 · CR3 · NEF · ARW · DNG</span>
+        <span class="px-2.5 py-1 rounded bg-dark-800 border border-white/10">HEIC / HEIF</span>
+      </div>
+
+      <!-- Main Screenshot -->
+      <div class="mt-12 relative max-w-5xl mx-auto">
+        <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-black/80 bg-dark-900">
+          <img src="assets/screenshots/main-app.png" alt="GalleryForge main window — dark theme with sidebar settings and thumbnail grid" class="w-full h-auto block" />
+        </div>
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs text-zinc-300">
+          <div class="glass-card py-2.5 px-3 rounded-lg">Windows 10 / 11</div>
+          <div class="glass-card py-2.5 px-3 rounded-lg">Offline gallery viewing</div>
+          <div class="glass-card py-2.5 px-3 rounded-lg">Watermark with rotation</div>
+          <div class="glass-card py-2.5 px-3 rounded-lg">Four-image comparison</div>
+          <div class="glass-card py-2.5 px-3 rounded-lg col-span-2 sm:col-span-1">RAW & HEIC support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 border-t border-white/10 bg-dark-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Everything in one workflow</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Present your work beautifully. Keep the process simple.</h2>
+        <p class="mt-4 text-zinc-400 text-lg">
+          GalleryForge brings the essential steps of client photo review and selection into one desktop workflow — without requiring your clients to be online to view a prepared gallery.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-2xl">
+          <span class="text-xs font-mono text-accent-400">01 / CREATE</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Offline Client Galleries</h3>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Build self-contained HTML galleries that clients can open and browse without an internet connection — on any device.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <span class="text-xs font-mono text-accent-400">02 / PROTECT</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Advanced Watermarking</h3>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Overlay your logo or text with full control: font, weight, color, opacity, size, six positioning modes, and rotation angle. Perfect for diagonal or tiled protection.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <span class="text-xs font-mono text-accent-400">03 / IMPORT</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">RAW & HEIC Support</h3>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Native support for common camera RAW formats (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2, PEF, SRW) plus iPhone HEIC/HEIF photos.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <span class="text-xs font-mono text-accent-400">04 / COMPARE</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Compare Four Photos</h3>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Review up to four images side by side and inspect the fine differences before making a final choice.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <span class="text-xs font-mono text-accent-400">05 / SELECT</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Fast Client Selection</h3>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Make it easy for clients to mark favourites, add notes, and complete their selection. Export a clean selection list as a text file.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <span class="text-xs font-mono text-accent-400">06 / WORK YOUR WAY</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Your Desktop Workflow</h3>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Batch selection with Shift-click, thumbnail previews, adaptive grid, and one-click gallery builds. Windows 10/11 — one license for two devices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots Section -->
+  <section id="screenshots" class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">A look inside</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Designed for the way photographers work.</h2>
+        <p class="mt-4 text-zinc-400 text-lg">
+          Every window in GalleryForge is built around a single goal: making client selection faster, more accurate, and more enjoyable.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <img src="assets/screenshots/watermark-settings.png" alt="Watermark Settings — live preview with rotation, font, weight, and color controls" class="w-full h-auto" />
+          <div class="p-4 text-sm text-zinc-300 border-t border-white/10">
+            Watermark Settings — live preview with rotation, font, weight, and color controls
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <img src="assets/screenshots/gallery-lightbox.png" alt="Generated offline gallery — lightbox view with compare and favourite controls" class="w-full h-auto" />
+          <div class="p-4 text-sm text-zinc-300 border-t border-white/10">
+            Generated offline gallery — lightbox view with compare and favourite controls
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <img src="assets/screenshots/multi-compare.png" alt="Four-image comparison view inside the generated gallery" class="w-full h-auto" />
+          <div class="p-4 text-sm text-zinc-300 border-t border-white/10">
+            Four-image comparison — review and select with confidence
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <img src="assets/screenshots/license-activation.png" alt="License activation dialog" class="w-full h-auto" />
+          <div class="p-4 text-sm text-zinc-300 border-t border-white/10">
+            License activation — secure, simple, and quick
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works Section -->
+  <section id="how-it-works" class="py-20 border-t border-white/10 bg-dark-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <div class="eyebrow">Built for professional photographers on Windows</div>
-          <h1>Your photos.<br><span>Your gallery.</span><br>Your control.</h1>
-          <p class="lead">Create polished, completely offline client galleries in minutes on Windows 10/11. Protect your previews with advanced watermarks, compare up to four images side by side, and make client selection fast and effortless — with native RAW and HEIC support.</p>
-          <div class="hero-actions">
-            <!-- ★ لینک مستقیم به فایل Trial ★ -->
-            <a class="btn" href="https://drive.google.com/file/d/17Q1oTkkaRoA2qyX8Qp6v4T9xAPnNllfe/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-              Download Free Trial <span>→</span>
-            </a>
-            <a class="btn btn-outline" href="#features">Explore features</a>
-          </div>
-          <div class="micro">Windows 10/11 · 14-day free trial · No subscription · One-time purchase · Two-device license</div>
-          <div class="badge-row">
-            <span class="badge">Windows 10 / 11</span>
-            <span class="badge">RAW · CR2 · CR3 · NEF · ARW · DNG</span>
-            <span class="badge">HEIC / HEIF</span>
-          </div>
-        </div>
-        <div class="visual" aria-label="GalleryForge application screenshot">
-          <div class="window-bar"><i></i><i></i><i></i></div>
-          <img class="app-screenshot"
-               src="assets/screenshots/main-app.png"
-               alt="GalleryForge main window — dark theme with sidebar settings and thumbnail grid">
-        </div>
-      </div>
-    </section>
+          <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Designed around real client work</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Less back-and-forth. More confident choices.</h2>
+          <p class="mt-4 text-zinc-400 text-lg">
+            Give clients a clear way to review a prepared collection and choose the images they love. You stay in control of the presentation while the selection process becomes easier to follow.
+          </p>
 
-    <div class="trust"><div class="wrap trust-row">
-      <span>Windows 10 / 11</span>
-      <span>Offline gallery viewing</span>
-      <span>Advanced watermark with rotation</span>
-      <span>Four-image comparison</span>
-      <span>RAW &amp; HEIC support</span>
-    </div></div>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Everything in one workflow</div>
-          <h2>Present your work beautifully.<br>Keep the process simple.</h2>
-          <p>GalleryForge brings the essential steps of client photo review and selection into one desktop workflow — without requiring your clients to be online to view a prepared gallery.</p>
-        </div>
-        <div class="features">
-          <article class="feature">
-            <div class="num">01 / CREATE</div>
-            <h3>Offline Client Galleries</h3>
-            <p>Build self-contained HTML galleries that clients can open and browse without an internet connection — on any device.</p>
-          </article>
-          <article class="feature">
-            <div class="num">02 / PROTECT</div>
-            <h3>Advanced Watermarking</h3>
-            <p>Overlay your logo or text with full control: font, weight, color, opacity, size, six positioning modes, and rotation angle. Perfect for diagonal or tiled protection.</p>
-          </article>
-          <article class="feature">
-            <div class="num">03 / IMPORT</div>
-            <h3>RAW &amp; HEIC Support</h3>
-            <p>Native support for common camera RAW formats (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2, PEF, SRW) plus iPhone HEIC/HEIF photos.</p>
-          </article>
-          <article class="feature">
-            <div class="num">04 / COMPARE</div>
-            <h3>Compare Four Photos</h3>
-            <p>Review up to four images side by side and inspect the fine differences before making a final choice.</p>
-          </article>
-          <article class="feature">
-            <div class="num">05 / SELECT</div>
-            <h3>Fast Client Selection</h3>
-            <p>Make it easy for clients to mark favourites, add notes, and complete their selection. Export a clean selection list as a text file.</p>
-          </article>
-          <article class="feature">
-            <div class="num">06 / WORK YOUR WAY</div>
-            <h3>Your Desktop Workflow</h3>
-            <p>Batch selection with Shift-click, thumbnail previews, adaptive grid, and one-click gallery builds. Windows 10/11 — one license for two devices.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">A look inside</div>
-          <h2>Designed for the way photographers work.</h2>
-          <p>Every window in GalleryForge is built around a single goal: making client selection faster, more accurate, and more enjoyable.</p>
-        </div>
-        <div class="screenshot-grid">
-          <div class="screenshot-card">
-            <img src="assets/screenshots/watermark-settings.png"
-                 alt="Watermark Settings — live preview with rotation, font, weight, and color controls">
-            <div class="screenshot-caption">Watermark Settings — live preview with rotation, font, weight, and color controls</div>
-          </div>
-          <div class="screenshot-card">
-            <img src="assets/screenshots/gallery-lightbox.png"
-                 alt="Generated offline gallery — lightbox view with compare and favourite controls">
-            <div class="screenshot-caption">Generated offline gallery — lightbox view with compare and favourite controls</div>
-          </div>
-          <div class="screenshot-card">
-            <img src="assets/screenshots/multi-compare.png"
-                 alt="Four-image comparison view inside the generated gallery">
-            <div class="screenshot-caption">Four-image comparison — review and select with confidence</div>
-          </div>
-          <div class="screenshot-card">
-            <img src="assets/screenshots/license-activation.png"
-                 alt="License activation dialog">
-            <div class="screenshot-caption">License activation — secure, simple, and quick</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="workflow">
-      <div class="wrap split">
-        <div>
-          <div class="eyebrow">Designed around real client work</div>
-          <h2>Less back-and-forth.<br>More confident choices.</h2>
-          <p class="lead" style="font-size:15px">Give clients a clear way to review a prepared collection and choose the images they love. You stay in control of the presentation while the selection process becomes easier to follow.</p>
-          <ul class="checklist">
-            <li>Create a gallery for each client or project.</li>
-            <li>Add your own watermark — text or logo, with rotation.</li>
-            <li>Let clients compare up to four images at once.</li>
-            <li>Collect selections, notes, and favourites in one workflow.</li>
-            <li>Export the client's final selection as a text file.</li>
-            <li>View prepared galleries completely offline.</li>
+          <ul class="mt-8 space-y-3.5 text-zinc-300">
+            <li class="flex items-start gap-3">
+              <span class="text-accent-400 font-bold">✓</span>
+              <span>Create a gallery for each client or project.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent-400 font-bold">✓</span>
+              <span>Add your own watermark — text or logo, with rotation.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent-400 font-bold">✓</span>
+              <span>Let clients compare up to four images at once.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent-400 font-bold">✓</span>
+              <span>Collect selections, notes, and favourites in one workflow.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent-400 font-bold">✓</span>
+              <span>Export the client's final selection as a text file.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent-400 font-bold">✓</span>
+              <span>View prepared galleries completely offline.</span>
+            </li>
           </ul>
         </div>
-        <div>
-          <div class="screenshot-card">
-            <img src="assets/screenshots/selection-workflow.png"
-                 alt="Selection workflow — thumbnails with Shift-click range selection">
-            <div class="screenshot-caption">Fast selection with Shift-click range selection and thumbnail previews</div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <img src="assets/screenshots/selection-workflow.png" alt="Selection workflow — thumbnails with Shift-click range selection" class="w-full h-auto" />
+          <div class="p-4 text-sm text-zinc-300 border-t border-white/10">
+            Fast selection with Shift-click range selection and thumbnail previews
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="compat" id="compatibility">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Windows desktop compatibility</div>
-          <h2>Built for Windows 10 and 11.</h2>
-          <p>GalleryForge is a native Windows desktop application, thoroughly tested on Windows 10 and Windows 11. One license covers installation on up to two devices.</p>
+      <!-- Windows Compatibility -->
+      <div class="mt-20 pt-16 border-t border-white/10">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Windows desktop compatibility</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Built for Windows 10 and 11.</h2>
+          <p class="mt-3 text-zinc-400">
+            GalleryForge is a native Windows desktop application, thoroughly tested on Windows 10 and Windows 11. One license covers installation on up to two devices.
+          </p>
         </div>
-        <div class="compat-grid">
-          <div class="compat-card"><b>Windows 10</b><span>Desktop workflow</span></div>
-          <div class="compat-card"><b>Windows 11</b><span>Desktop workflow</span></div>
-          <div class="compat-card"><b>Two Devices</b><span>One license · two installs</span></div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="glass-card p-5 rounded-xl">
+            <div class="font-bold text-white text-lg">Windows 10</div>
+            <div class="text-sm text-zinc-400 mt-1">Desktop workflow</div>
+          </div>
+          <div class="glass-card p-5 rounded-xl">
+            <div class="font-bold text-white text-lg">Windows 11</div>
+            <div class="text-sm text-zinc-400 mt-1">Desktop workflow</div>
+          </div>
+          <div class="glass-card p-5 rounded-xl">
+            <div class="font-bold text-white text-lg">Two Devices</div>
+            <div class="text-sm text-zinc-400 mt-1">One license · two installs</div>
+          </div>
         </div>
-        <p class="micro" style="margin-top:18px">Internet is required only for license activation and periodic license verification. Once created, galleries can be viewed offline by you and your clients.</p>
+        <p class="mt-4 text-xs text-zinc-500">
+          Internet is required only for license activation and periodic license verification. Once created, galleries can be viewed offline by you and your clients.
+        </p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="formats">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Broad format support</div>
-          <h2>Import the files you already shoot.</h2>
-          <p>No more manual conversion before building a client gallery. GalleryForge handles your RAW and HEIC files directly.</p>
-        </div>
-        <div class="compat-grid">
-          <div class="compat-card"><b>Camera RAW</b><span>CR2 · CR3 · NEF · ARW · DNG · ORF · RAF · RW2 · PEF · SRW</span></div>
-          <div class="compat-card"><b>iPhone Photos</b><span>HEIC · HEIF</span></div>
-          <div class="compat-card"><b>Common Formats</b><span>JPG · PNG · WebP · TIFF · BMP</span></div>
-        </div>
+  <!-- Formats Section -->
+  <section id="formats" class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Broad format support</span>
+        <h2 class="mt-2 text-3xl font-bold text-white">Import the files you already shoot.</h2>
+        <p class="mt-3 text-zinc-400">
+          No more manual conversion before building a client gallery. GalleryForge handles your RAW and HEIC files directly.
+        </p>
       </div>
-    </section>
 
-    <section id="pricing">
-      <div class="wrap pricing-wrap">
-        <div class="price-side">
-          <div class="eyebrow">Straightforward pricing</div>
-          <h2>Own your workflow.<br>Not another subscription.</h2>
-          <p>Pay once and use GalleryForge on up to two Windows devices. No monthly or annual subscription. All future updates are included.</p>
-          <!-- ★ لینک Trial ★ -->
-          <span class="trial-note">
-            ✦ <strong>Try before you buy:</strong> <a href="https://drive.google.com/file/d/17Q1oTkkaRoA2qyX8Qp6v4T9xAPnNllfe/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download the 14-day free trial</a> — the same installer also lets you choose the Full Version during setup.
-          </span>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Camera RAW</h3>
+          <p class="mt-2 font-mono text-xs text-accent-400 leading-relaxed">
+            CR2 · CR3 · NEF · ARW · DNG · ORF · RAF · RW2 · PEF · SRW
+          </p>
         </div>
-        <div class="price-card" id="pricing-card">
-          <div class="price-label">Standard license</div>
-          <div class="price">$49.99 <small>USD · one-time</small></div>
-          <p class="price-note">A single purchase. No recurring fees.</p>
-          <ul class="checklist">
-            <li>Full GalleryForge functionality on Windows 10/11</li>
-            <li>Use on up to two devices</li>
-            <li>RAW &amp; HEIC support included</li>
-            <li>Free ongoing software updates</li>
-            <li>14-day free trial before purchase</li>
-          </ul>
-          <!-- ★ لینک خرید ★ -->
-          <a class="btn" style="width:100%" href="https://plati.market/itm/galleryforge-setup-v3-5-0-offline-html-gallery-builder-win-10-11-64bit-for-2-pc/6525033" target="_blank" rel="noopener noreferrer">
-            Buy Full License
-          </a>
-          <p class="micro" style="margin:13px 0 0">Secure checkout opens in a new tab.</p>
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">iPhone Photos</h3>
+          <p class="mt-2 font-mono text-xs text-accent-400 leading-relaxed">
+            HEIC · HEIF
+          </p>
         </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap faq">
-        <div class="section-head">
-          <div class="eyebrow">Good to know</div>
-          <h2>Frequently asked questions</h2>
-        </div>
-        <details>
-          <summary>How does the Trial work?</summary>
-          <p>Download the free trial from the button at the top of this page. The installer lets you choose between the <strong>14-day Trial</strong> and the <strong>Full Version</strong> during setup. If you select the Trial, you get the full feature set for 14 days. When the trial ends, simply activate with your license key — no reinstall needed.</p>
-        </details>
-        <details>
-          <summary>Which operating systems are supported?</summary>
-          <p>GalleryForge currently supports Windows 10 and Windows 11. It is a native Windows desktop application, fully tested on both versions.</p>
-        </details>
-        <details>
-          <summary>Can clients view galleries without internet access?</summary>
-          <p>Yes. Once you have created and shared the gallery, clients can open and view it offline on any modern browser.</p>
-        </details>
-        <details>
-          <summary>Does GalleryForge require an internet connection?</summary>
-          <p>Internet is required only for the first license activation and periodic license verification. Gallery viewing itself works completely offline.</p>
-        </details>
-        <details>
-          <summary>Can I use my own logo and text as watermark?</summary>
-          <p>Yes. GalleryForge supports both image watermarks (your logo) and text watermarks with selectable fonts, weight, color, opacity, size, position, and rotation angle.</p>
-        </details>
-        <details>
-          <summary>Does it support RAW files from my camera?</summary>
-          <p>Yes. GalleryForge supports a wide range of RAW formats, including Canon CR2/CR3, Nikon NEF, Sony ARW, Adobe DNG, Olympus ORF, Fujifilm RAF, Panasonic RW2, Pentax PEF, and Samsung SRW.</p>
-        </details>
-        <details>
-          <summary>How many devices are included?</summary>
-          <p>The license allows installation and use on up to two devices.</p>
-        </details>
-        <details>
-          <summary>Are updates included?</summary>
-          <p>Yes. Ongoing software updates are included at no additional cost.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="cta">
-      <div class="wrap">
-        <div class="eyebrow">Make photo selection part of a better experience</div>
-        <h2>Let your photography speak.<br><span style="color:var(--accent-light)">GalleryForge handles the gallery.</span></h2>
-        <p>Create a gallery, protect your previews, and help clients choose with confidence. Download the free trial or purchase the full license.</p>
-        <div class="cta-actions">
-          <!-- ★ لینک Trial ★ -->
-          <a class="btn" href="https://drive.google.com/file/d/17Q1oTkkaRoA2qyX8Qp6v4T9xAPnNllfe/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-            Download Free Trial →
-          </a>
-          <!-- ★ لینک خرید ★ -->
-          <a class="btn btn-outline" href="https://plati.market/itm/galleryforge-setup-v3-5-0-offline-html-gallery-builder-win-10-11-64bit-for-2-pc/6525033" target="_blank" rel="noopener noreferrer">
-            Buy Full License
-          </a>
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Common Formats</h3>
+          <p class="mt-2 font-mono text-xs text-accent-400 leading-relaxed">
+            JPG · PNG · WebP · TIFF · BMP
+          </p>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>
-    <div class="wrap footer-row">
-      <div><span class="footer-brand">SMART VISION</span><br><span>Creative Software Solutions.</span></div>
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20 border-t border-white/10 bg-dark-900/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Straightforward pricing</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Own your workflow. Not another subscription.</h2>
+        <p class="mt-4 text-zinc-400 text-lg">
+          Pay once and use GalleryForge on up to two Windows devices. No monthly or annual subscription. All future updates are included.
+        </p>
+        <p class="mt-3 text-sm text-accent-300">
+          ✦ <strong>Try before you buy:</strong> Download the 14-day free trial — the same installer also lets you choose the Full Version during setup.
+        </p>
+      </div>
+
+      <!-- License Overview Card -->
+      <div id="checkout" class="mt-12 glass-card rounded-3xl p-6 sm:p-10 border border-accent-500/30 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-white/10 gap-6">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-500/20 text-accent-300 border border-accent-500/30">
+              Standard Lifetime License
+            </span>
+            <h3 class="mt-3 text-2xl font-bold text-white">A single purchase. No recurring fees.</h3>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-zinc-300">
+              <div>✓ Full GalleryForge functionality on Windows 10/11</div>
+              <div>✓ Use on up to two devices</div>
+              <div>✓ RAW & HEIC support included</div>
+              <div>✓ Free ongoing software updates</div>
+            </div>
+          </div>
+          <div class="lg:text-right shrink-0">
+            <div class="text-sm text-zinc-400">Regular Price</div>
+            <div class="text-3xl font-extrabold text-white">$49.99 <span class="text-sm font-normal text-zinc-400">USD · one-time</span></div>
+            <div class="text-xs text-emerald-400 mt-1 font-medium">Save 15% ($42.49) when paying directly with Crypto</div>
+          </div>
+        </div>
+
+        <!-- Two Payment Options -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- Option 1: Direct Crypto (15% Discount) -->
+          <div class="rounded-2xl bg-dark-950/90 border border-emerald-500/40 p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-emerald-500 text-dark-950 text-[11px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+              Save 15% · Best Value
+            </div>
+
+            <div>
+              <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                <span>Option 1: Pay Directly with Crypto</span>
+              </h4>
+              <div class="mt-2 flex items-baseline gap-3">
+                <span class="text-3xl font-extrabold text-emerald-400">$42.49</span>
+                <span class="text-sm text-zinc-500 line-through">$49.99 USD</span>
+                <span class="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">15% OFF</span>
+              </div>
+              <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+                Already have a crypto wallet or exchange account? Send <strong class="text-white">42.49 USDT</strong> via the <strong class="text-white">TRON (TRC20)</strong> network to enjoy an instant 15% discount with zero card processing fees.
+              </p>
+
+              <!-- Wallet Address Box -->
+              <div class="mt-5">
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Official Store USDT (TRC20) Address:</label>
+                <div class="flex items-center gap-2 bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                  <code id="wallet-address-1" class="text-xs sm:text-sm font-mono text-emerald-300 truncate flex-1 select-all">TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15</code>
+                  <button type="button" onclick="copyAddress('TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15', this)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                    Copy
+                  </button>
+                </div>
+                <p class="mt-2 text-[11px] text-amber-400/90">
+                  ⚠ Please make sure to select the <strong>TRON (TRC20)</strong> network when sending USDT.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs text-zinc-400">
+              After sending, paste your <strong>Transaction Hash (TXID)</strong> in the confirmation form below to receive your license key.
+            </div>
+          </div>
+
+          <!-- Option 2: Visa / Mastercard via Guardarian -->
+          <div class="rounded-2xl bg-dark-950/90 border border-white/15 p-6 flex flex-col justify-between">
+            <div>
+              <h4 class="text-lg font-bold text-white">
+                Option 2: Pay with Visa / Mastercard
+              </h4>
+              <div class="mt-2 flex items-baseline gap-3">
+                <span class="text-3xl font-extrabold text-white">$49.99</span>
+                <span class="text-xs text-zinc-400">USD · via Guardarian Gateway</span>
+              </div>
+              <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+                Don't own cryptocurrency? Pay easily with your credit or debit card via <strong class="text-white">Guardarian</strong>, a licensed European fiat-to-crypto gateway that converts your card payment into USDT and sends it directly to our store wallet.
+              </p>
+
+              <ol class="mt-4 space-y-2 text-xs text-zinc-300 list-decimal list-inside bg-dark-900/80 p-4 rounded-xl border border-white/10">
+                <li>Click <strong>Pay via Guardarian</strong> below to open the secure gateway.</li>
+                <li>Set amount to <strong>$49.99 USD</strong> (or slightly higher to cover network fee so at least <strong>49.99 USDT</strong> is delivered).</li>
+                <li>Select <strong>USDT</strong> on the <strong>TRON (TRC20)</strong> network.</li>
+                <li>Paste our store wallet address as the destination wallet:</li>
+              </ol>
+
+              <div class="mt-3 flex items-center gap-2 bg-dark-900 border border-white/15 rounded-xl p-2.5">
+                <code class="text-xs sm:text-sm font-mono text-accent-300 truncate flex-1 select-all">TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15</code>
+                <button type="button" onclick="copyAddress('TFzEnrxCKK11wieKBFrgDvGqhijMwgvH15', this)" class="shrink-0 bg-accent-600 hover:bg-accent-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a href="https://guardarian.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-white text-dark-950 hover:bg-zinc-200 font-bold py-3 px-5 rounded-xl transition shadow-lg">
+                Open Guardarian Card Checkout <span>↗</span>
+              </a>
+              <p class="mt-2 text-[11px] text-zinc-500 text-center">
+                As a regulated European gateway, Guardarian may ask for a quick one-time card/ID verification.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Payment Confirmation Form (Web3Forms) -->
+        <div class="mt-10 pt-8 border-t border-white/10">
+          <div class="max-w-2xl mx-auto">
+            <h4 class="text-lg font-bold text-white text-center">Step 2: Confirm Payment & Receive Your License Key</h4>
+            <p class="text-sm text-zinc-400 text-center mt-1">
+              Once your payment is sent via Crypto or Guardarian, submit your details below. Your license key will be sent to your email.
+            </p>
+
+            <!-- ✅ Web3Forms Endpoint -->
+            <form id="license-confirmation-form" action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
+              
+              <!-- ✅ ACCESS KEY را اینجا قرار دهید -->
+              <input type="hidden" name="access_key" value="57aab32b-3a69-4b7e-8928-3d5ff4a2a1a9">
+              <input type="hidden" name="subject" value="GalleryForge License Order Confirmation">
+              <input type="hidden" name="from_name" value="GalleryForge Landing Page">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="buyer-email" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Email Address *</label>
+                  <input type="email" id="buyer-email" name="email" required placeholder="photographer@studio.com" class="w-full bg-dark-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accent-500" />
+                </div>
+                <div>
+                  <label for="tx-hash" class="block text-xs font-medium text-zinc-300 mb-1.5">Transaction Hash (TXID) or Guardarian Order ID *</label>
+                  <input type="text" id="tx-hash" name="tx_hash" required placeholder="Paste TXID or Order ID here" class="w-full bg-dark-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 font-mono focus:outline-none focus:border-accent-500" />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-accent-600 hover:bg-accent-500 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-accent-600/25">
+                Submit Payment & Request License Key
+              </button>
+            </form>
+
+            <div id="confirmation-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-sm text-emerald-300 text-center">
+              ✓ Thank you! Your payment details have been recorded. We are verifying the transaction on the TRON network and will send your GalleryForge license key to your email shortly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Good to know</span>
+        <h2 class="mt-2 text-3xl font-bold text-white">Frequently asked questions</h2>
+      </div>
+
+      <div class="mt-12 space-y-4">
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">How does the Trial work?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Download the free trial from the button at the top of this page. The installer lets you choose between the <strong class="text-zinc-200">14-day Trial</strong> and the <strong class="text-zinc-200">Full Version</strong> during setup. If you select the Trial, you get the full feature set for 14 days. When the trial ends, simply activate with your license key — no reinstall needed.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Which operating systems are supported?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            GalleryForge currently supports Windows 10 and Windows 11. It is a native Windows desktop application, fully tested on both versions.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Can clients view galleries without internet access?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Yes. Once you have created and shared the gallery, clients can open and view it offline on any modern browser.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Does GalleryForge require an internet connection?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Internet is required only for the first license activation and periodic license verification. Gallery viewing itself works completely offline.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Can I use my own logo and text as watermark?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Yes. GalleryForge supports both image watermarks (your logo) and text watermarks with selectable fonts, weight, color, opacity, size, position, and rotation angle.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Does it support RAW files from my camera?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Yes. GalleryForge supports a wide range of RAW formats, including Canon CR2/CR3, Nikon NEF, Sony ARW, Adobe DNG, Olympus ORF, Fujifilm RAF, Panasonic RW2, Pentax PEF, and Samsung SRW.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">How many devices are included?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            The license allows installation and use on up to two devices.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="font-semibold text-white">Are updates included?</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Yes. Ongoing software updates are included at no additional cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section id="download-trial" class="py-20 border-t border-white/10 bg-gradient-to-b from-dark-900 to-dark-950 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-semibold uppercase tracking-widest text-accent-400">Make photo selection part of a better experience</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Let your photography speak. GalleryForge handles the gallery.</h2>
+      <p class="mt-4 text-zinc-400 text-lg max-w-2xl mx-auto">
+        Create a gallery, protect your previews, and help clients choose with confidence. Download the free trial or purchase the full license.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://drive.google.com/file/d/17Q1oTkkaRoA2qyX8Qp6v4T9xAPnNllfe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-dark-950 hover:bg-zinc-200 font-semibold px-7 py-3.5 rounded-xl transition shadow-xl">
+          Download Free Trial <span>→</span>
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold px-7 py-3.5 rounded-xl transition shadow-lg shadow-accent-600/25">
+          Buy Full License
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10 bg-dark-950 text-sm text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-bold text-white tracking-wider">SMART VISION</span>
+        <span class="mx-2 text-zinc-600">·</span>
+        <span>Creative Software Solutions.</span>
+      </div>
       <div>© <span id="year"></span> Smart Vision. All rights reserved.</div>
-      <div><a href="mailto:smartvision.studio@proton.me">Contact</a></div>
+      <div>
+        <a href="mailto:smartvision.studio@ploto.me" class="hover:text-white transition">Contact</a>
+      </div>
     </div>
   </footer>
 
+  <!-- Interactive Scripts -->
   <script>
+    // سال خودکار در فوتر
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    function copyAddress(text, btnElement) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const originalText = btnElement.innerText;
+          btnElement.innerText = 'Copied!';
+          setTimeout(() => {
+            btnElement.innerText = originalText;
+          }, 2000);
+        }).catch(() => {
+          fallbackCopy(text, btnElement);
+        });
+      } else {
+        fallbackCopy(text, btnElement);
+      }
+    }
+
+    function fallbackCopy(text, btnElement) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const originalText = btnElement.innerText;
+        btnElement.innerText = 'Copied!';
+        setTimeout(() => { btnElement.innerText = originalText; }, 2000);
+      } catch (e) {
+        alert('Could not copy. Please select and copy manually.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // نمایش پیام موفقیت بعد از ارسال موفق فرم به Web3Forms
+    const form = document.getElementById('license-confirmation-form');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        // Web3Forms به صورت پیش‌فرض صفحه را ریدایرکت می‌کند.
+        // ما با preventDefault جلوی آن را می‌گیریم و با fetch ارسال می‌کنیم.
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: json
+        })
+        .then(async (response) => {
+          let json = await response.json();
+          if (response.status === 200) {
+            // نمایش پیام موفقیت
+            document.getElementById('confirmation-success').classList.remove('hidden');
+            form.reset();
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            console.log(response);
+            alert(json.message || 'Something went wrong. Please try again.');
+          }
+        })
+        .catch(error => {
+          console.log(error);
+          alert('Network error. Please check your internet connection and try again.');
+        });
+      });
+    }
   </script>
 </body>
 </html>
